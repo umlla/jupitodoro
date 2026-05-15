@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <title>专注时钟 · Flowmodoro</title>
+  <title>专注时钟 · 深空回响</title>
   <style>
     :root {
       --bg: #f5f2ed;
-      --card-bg: rgba(255,255,255,0.9);
+      --card-bg: rgba(255, 255, 255, 0.92);
       --text: #3a322e;
       --accent: #c0844d;
       --btn-bg: #f0e8df;
       --border: #d9cdbc;
-      --shadow: 0 8px 24px rgba(0,0,0,0.06);
-      --timer-glow: 0 0 12px rgba(180,120,60,0.3);
-      transition: all 0.8s ease;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      --timer-glow: 0 0 15px rgba(160, 120, 80, 0.2);
+      --stage-transition: 0.5s ease;
     }
 
-    * { margin:0; padding:0; box-sizing:border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
     body {
       background: var(--bg);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -26,16 +31,14 @@
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      transition: background 1s ease, filter 0.8s;
-      position: relative;
+      transition: background 0.8s ease;
     }
 
-    /* 普通模式 - 干净无干扰 */
+    /* 普通模式 */
     body.theme-normal {
       background: #faf8f5;
     }
-
-    /* 异常模式 - 轻微不对劲 */
+    /* 异常模式 */
     body.theme-glitch {
       background: #f2ede6;
       animation: subtleShift 12s infinite;
@@ -44,13 +47,12 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: repeating-linear-gradient(0deg, rgba(140,100,60,0.02) 0px, rgba(160,120,70,0.03) 2px, transparent 4px);
+      background: repeating-linear-gradient(0deg, rgba(140, 100, 60, 0.02) 0px, rgba(160, 120, 70, 0.03) 2px, transparent 4px);
       pointer-events: none;
       z-index: 0;
       opacity: 0.7;
     }
-
-    /* 真相模式 - 木星主题 */
+    /* 真相模式 */
     body.theme-truth {
       background: radial-gradient(ellipse at 30% 30%, #2a1408 0%, #0a0301 100%);
     }
@@ -58,35 +60,40 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: repeating-linear-gradient(0deg, rgba(220,130,40,0.15) 0px, rgba(240,160,60,0.18) 3px, rgba(160,80,20,0.1) 6px, rgba(210,110,30,0.14) 10px);
+      background: repeating-linear-gradient(0deg, rgba(220, 130, 40, 0.15) 0px, rgba(240, 160, 60, 0.18) 3px, rgba(160, 80, 20, 0.1) 6px, rgba(210, 110, 30, 0.14) 10px);
       pointer-events: none;
       z-index: 0;
     }
 
     @keyframes subtleShift {
-      0%, 100% { background-color: #f2ede6; }
-      50% { background-color: #ede6db; }
+      0%,
+      100% {
+        background-color: #f2ede6;
+      }
+      50% {
+        background-color: #ede6db;
+      }
     }
 
     .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
-      border-radius: 2rem;
-      padding: 2rem 1.6rem;
+      border-radius: 2.5rem;
+      padding: 2rem 1.8rem;
       position: relative;
       z-index: 2;
       color: var(--text);
-      transition: all 0.6s ease;
+      transition: all var(--stage-transition);
     }
     body.theme-truth .container {
-      background: rgba(20, 15, 10, 0.75);
-      border-color: rgba(210, 150, 80, 0.4);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(200,120,30,0.3);
+      background: rgba(20, 15, 10, 0.8);
+      border-color: rgba(210, 150, 80, 0.45);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(200, 120, 30, 0.35);
       color: #f0dfce;
     }
 
@@ -94,12 +101,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.5rem;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
     .header h1 {
-      font-size: 1.6rem;
+      font-size: 1.7rem;
       font-weight: 500;
       letter-spacing: 1px;
       color: #5d4c3b;
@@ -109,16 +116,17 @@
     }
     body.theme-truth .header h1 {
       color: #f5c27b;
-      text-shadow: 0 0 12px rgba(255,140,0,0.6);
+      text-shadow: 0 0 12px rgba(255, 140, 0, 0.5);
     }
     .status-badge {
       background: #ede4d8;
-      padding: 0.3rem 0.9rem;
+      padding: 0.3rem 1rem;
       border-radius: 2rem;
       font-size: 0.75rem;
       font-weight: 500;
       color: #7a6854;
       border: 1px solid #d4c4b0;
+      letter-spacing: 0.5px;
     }
     body.theme-truth .status-badge {
       background: #331f12;
@@ -127,39 +135,75 @@
     }
 
     .timer-section {
-      background: rgba(245,242,237,0.8);
-      border-radius: 1.8rem;
-      padding: 1.6rem;
+      background: rgba(245, 242, 237, 0.8);
+      border-radius: 2rem;
+      padding: 1.8rem;
       margin: 1rem 0;
       border: 1px solid #e5d9cb;
       text-align: center;
       transition: all 0.4s;
     }
     body.theme-truth .timer-section {
-      background: rgba(10,5,2,0.7);
+      background: rgba(10, 5, 2, 0.7);
       border-color: #8b5a3c;
-      box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.5);
     }
     .timer-display {
-      font-size: 4rem;
+      font-size: 4.5rem;
       font-family: 'JetBrains Mono', 'Courier New', monospace;
       font-weight: 500;
       background: #fffdf9;
-      padding: 0.4rem 1rem;
-      border-radius: 1.2rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 1.5rem;
       display: inline-block;
-      letter-spacing: 4px;
+      letter-spacing: 6px;
       color: #4d3e2f;
-      box-shadow: 0 0 15px rgba(160,120,80,0.15);
-      margin: 0.5rem 0 1rem;
+      box-shadow: 0 0 18px rgba(160, 120, 80, 0.15);
+      margin: 0.6rem 0 1.2rem;
       border: 1px solid #d6c8b6;
     }
     body.theme-truth .timer-display {
       background: #1e1008;
       color: #ffd7a0;
       text-shadow: 0 0 15px #ff7b00;
-      box-shadow: 0 0 25px rgba(255,100,0,0.4);
+      box-shadow: 0 0 28px rgba(255, 100, 0, 0.4);
       border-color: #d4893a;
+    }
+
+    .settings-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      color: #8e7a64;
+    }
+    body.theme-truth .settings-row {
+      color: #cb9e73;
+    }
+    .settings-row select,
+    .settings-row input {
+      background: #fffbf6;
+      border: 1px solid #cfbea8;
+      padding: 0.35rem 0.8rem;
+      border-radius: 1.2rem;
+      font-size: 0.8rem;
+      color: #3a322e;
+      outline: none;
+    }
+    body.theme-truth .settings-row select,
+    body.theme-truth .settings-row input {
+      background: #1f130a;
+      border-color: #936b45;
+      color: #ffddb0;
+    }
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
     }
 
     .controls {
@@ -173,16 +217,16 @@
       background: #fffbf6;
       border: 1px solid #cfbea8;
       color: #5d4c3b;
-      padding: 0.6rem 1.3rem;
-      border-radius: 2rem;
+      padding: 0.65rem 1.3rem;
+      border-radius: 2.5rem;
       font-weight: 500;
       font-size: 0.9rem;
       cursor: pointer;
       transition: all 0.2s;
       text-transform: uppercase;
       letter-spacing: 1px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-      display: flex;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      display: inline-flex;
       align-items: center;
       gap: 0.3rem;
     }
@@ -198,11 +242,11 @@
       background: #2f1e14;
       border-color: #b27644;
       color: #f7d9b5;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
     }
 
     .focus-input {
-      margin: 1.2rem 0 0.3rem;
+      margin: 1.2rem 0 0.2rem;
     }
     .focus-input label {
       font-size: 0.85rem;
@@ -210,7 +254,9 @@
       display: block;
       margin-bottom: 0.3rem;
     }
-    body.theme-truth .focus-input label { color: #cb9e73; }
+    body.theme-truth .focus-input label {
+      color: #cb9e73;
+    }
     .focus-input input {
       width: 100%;
       background: #fefcf8;
@@ -231,18 +277,20 @@
       font-size: 0.7rem;
       color: #b9a790;
     }
-    body.theme-truth .hint-text { color: #b48b5a; }
+    body.theme-truth .hint-text {
+      color: #b48b5a;
+    }
 
     .panel {
-      background: rgba(245,242,237,0.6);
-      border-radius: 1.5rem;
+      background: rgba(245, 242, 237, 0.7);
+      border-radius: 1.8rem;
       padding: 1rem;
       border: 1px solid #e0d3c2;
-      margin-top: 1rem;
+      margin-top: 1.2rem;
       transition: all 0.4s;
     }
     body.theme-truth .panel {
-      background: rgba(8,4,2,0.7);
+      background: rgba(8, 4, 2, 0.7);
       border-color: #7a5235;
     }
     .inventory-title {
@@ -258,12 +306,12 @@
       flex-wrap: wrap;
       gap: 0.4rem;
       margin-top: 0.4rem;
-      min-height: 1.8rem;
+      min-height: 2rem;
     }
     .item-badge {
       background: #f3ede5;
       border-radius: 1.5rem;
-      padding: 0.25rem 0.8rem;
+      padding: 0.25rem 0.9rem;
       font-size: 0.75rem;
       border: 1px solid #cfbea8;
       color: #6b5a46;
@@ -275,7 +323,7 @@
     }
 
     .log-panel {
-      max-height: 260px;
+      max-height: 280px;
       overflow-y: auto;
       font-size: 0.85rem;
     }
@@ -293,13 +341,13 @@
     }
     .log-entry.story-clue {
       border-left-color: #c0986b;
-      background: rgba(240,235,225,0.6);
-      padding: 0.5rem 0.8rem;
-      border-radius: 0 0.8rem 0.8rem 0;
+      background: rgba(240, 235, 225, 0.6);
+      padding: 0.5rem 0.9rem;
+      border-radius: 0 0.9rem 0.9rem 0;
       font-style: italic;
     }
     body.theme-truth .log-entry.story-clue {
-      background: rgba(40,20,5,0.5);
+      background: rgba(40, 20, 5, 0.5);
       border-left-color: #f5b042;
     }
     .log-meta {
@@ -311,433 +359,618 @@
       font-size: 0.7rem;
       color: #a3907a;
     }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hidden {
+      display: none !important;
+    }
     hr {
       border-color: #dad1c4;
       margin: 0.6rem 0;
       opacity: 0.5;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .hidden {
-      display: none !important;
+    /* 桌面优化 */
+    @media (min-width: 768px) {
+      .container {
+        max-width: 580px;
+        padding: 2.5rem 2.2rem;
+      }
+      .timer-display {
+        font-size: 5rem;
+      }
+      .btn {
+        padding: 0.75rem 1.6rem;
+        font-size: 0.95rem;
+      }
     }
   </style>
 </head>
 <body class="theme-normal">
-<div class="container">
-  <div class="header">
-    <h1>
-      <span>⏳</span> 专注时钟
-    </h1>
-    <span class="status-badge" id="statusBadge">在线</span>
-  </div>
+  <div class="container">
+    <div class="header">
+      <h1><span>⏳</span> 专注时钟</h1>
+      <span class="status-badge" id="statusBadge">在线</span>
+    </div>
 
-  <!-- 番茄钟 -->
-  <div class="timer-section">
-    <div style="font-size:0.85rem; color: #8e7a64;" id="timerLabel">当前任务</div>
-    <div class="timer-display" id="timerDisplay">25:00</div>
-    <div class="controls">
-      <button class="btn" id="startBtn">▶ 开始</button>
-      <button class="btn" id="pauseBtn" disabled>⏸️ 暂停</button>
-      <button class="btn" id="resetBtn">↺ 重置</button>
-    </div>
-    <div class="focus-input">
-      <label>📝 记录你正在专注的事</label>
-      <input type="text" id="focusInput" placeholder="例如：整理季度报表、阅读、练习...">
-    </div>
-    <div class="hint-text">专注结束后自动保存记录</div>
-  </div>
+    <!-- 番茄钟核心区 -->
+    <div class="timer-section">
+      <div style="font-size:0.85rem; color:#8e7a64;" id="timerLabel">当前任务</div>
+      <div class="timer-display" id="timerDisplay">25:00</div>
 
-  <!-- 一阶段：收集品（隐藏名称） -->
-  <div id="phase1Panel">
-    <div class="inventory-title">
-      <span>📦 收集品</span>
-      <span class="small" id="partCount">0/6</span>
-    </div>
-    <div class="inventory" id="inventoryContainer">
-      <span class="small" style="color:#b9a790;">暂无物品</span>
-    </div>
-  </div>
-
-  <!-- 二阶段面板（初始隐藏） -->
-  <div id="phase2Panel" class="hidden">
-    <div class="panel">
-      <div style="font-weight:500; margin-bottom:0.3rem;">🚀 航行控制</div>
-      <div style="display:flex; justify-content:space-between;">
-        <span>⛽ 燃料</span><span id="fuelText">0 / 2小时</span>
+      <!-- 设置栏：时长 + 正计时 -->
+      <div class="settings-row">
+        <label style="display:flex; align-items:center; gap:0.3rem;">
+          ⏱️ 时长
+          <select id="durationSelect">
+            <option value="15">15分</option>
+            <option value="25" selected>25分</option>
+            <option value="45">45分</option>
+            <option value="60">60分</option>
+            <option value="90">90分</option>
+            <option value="custom">自定义</option>
+          </select>
+        </label>
+        <input type="number" id="customDuration" value="25" min="1" max="180" style="width:70px; display:none;" placeholder="分钟">
+        <label class="toggle-label">
+          <input type="checkbox" id="countUpMode"> 正计时
+        </label>
       </div>
-      <div style="background:#e0d3c2; height:14px; border-radius:10px; margin:0.5rem 0;">
-        <div id="fuelFill" style="width:0%; height:100%; background:#c0844d; border-radius:10px; transition:width 0.5s;"></div>
+
+      <div class="controls">
+        <button class="btn" id="startBtn">▶ 开始</button>
+        <button class="btn" id="pauseBtn" disabled>⏸️ 暂停</button>
+        <button class="btn" id="finishBtn" disabled>⏹️ 结束</button>
+        <button class="btn" id="resetBtn">↺ 重置</button>
       </div>
-      <div class="hint-text">专注时长将转化为燃料（上限2小时）</div>
-      <div style="margin:0.8rem 0; font-weight:500;">🗺️ 外出探索</div>
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <button class="btn explore-btn" data-cost="1800">🛸 短途 (30分)</button>
-        <button class="btn explore-btn" data-cost="3600">🌌 中途 (1h)</button>
-        <button class="btn explore-btn" data-cost="7200">🪐 长途 (2h)</button>
+
+      <div class="focus-input">
+        <label>📝 记录你正在专注的事</label>
+        <input type="text" id="focusInput" placeholder="例如：整理季度报表、阅读、练习...">
       </div>
-      <div style="margin-top:0.8rem; font-weight:500;">🏗️ 基地建设</div>
-      <div id="materialsDisplay" style="margin:0.5rem 0; display:flex; flex-wrap:wrap; gap:0.4rem;"></div>
-      <div id="buildingsContainer"></div>
+      <div class="hint-text">专注结束后自动保存记录 · 点击“结束”提前完成</div>
+    </div>
+
+    <!-- 一阶段面板（收集品） -->
+    <div id="phase1Panel">
+      <div class="inventory-title">
+        <span>📦 收集品</span>
+        <span class="small" id="partCount">0/6</span>
+      </div>
+      <div class="inventory" id="inventoryContainer">
+        <span class="small" style="color:#b9a790;">暂无物品</span>
+      </div>
+    </div>
+
+    <!-- 二阶段面板（探索+基地） -->
+    <div id="phase2Panel" class="hidden">
+      <div class="panel">
+        <div style="font-weight:500; margin-bottom:0.4rem;">🚀 航行控制</div>
+        <div style="display:flex; justify-content:space-between;">
+          <span>⛽ 燃料</span><span id="fuelText">0 / 2小时</span>
+        </div>
+        <div style="background:#e0d3c2; height:14px; border-radius:10px; margin:0.5rem 0;">
+          <div id="fuelFill" style="width:0%; height:100%; background:#c0844d; border-radius:10px; transition:width 0.5s;"></div>
+        </div>
+        <div class="hint-text">专注时长将转化为燃料（上限2小时）</div>
+        <div style="margin:0.8rem 0; font-weight:500;">🗺️ 外出探索</div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn explore-btn" data-cost="1800">🛸 短途 (30分)</button>
+          <button class="btn explore-btn" data-cost="3600">🌌 中途 (1h)</button>
+          <button class="btn explore-btn" data-cost="7200">🪐 长途 (2h)</button>
+        </div>
+        <div style="margin-top:1rem; font-weight:500;">🏗️ 基地建设</div>
+        <div id="materialsDisplay" style="margin:0.5rem 0; display:flex; flex-wrap:wrap; gap:0.4rem;"></div>
+        <div id="buildingsContainer"></div>
+      </div>
+    </div>
+
+    <!-- 日志面板 -->
+    <div class="panel log-panel" id="logPanel">
+      <div style="color:#b9a790; text-align:center; padding:0.8rem;" id="placeholderLog">📋 暂无专注记录</div>
+    </div>
+    <div style="margin-top:0.5rem; font-size:0.65rem; color:#b9a790; text-align:center; border-top:1px solid #e0d3c2; padding-top:0.5rem;" id="footerNote">
+      一切正常
+      <span style="cursor:pointer; text-decoration:underline; margin-left:0.5rem;" id="resetLink">重置进度</span>
     </div>
   </div>
 
-  <!-- 日志面板 -->
-  <div class="panel log-panel" id="logPanel">
-    <div style="color:#b9a790; text-align:center; padding:0.8rem;" id="placeholderLog">
-      📋 暂无专注记录
-    </div>
-  </div>
-  <div style="margin-top:0.5rem; font-size:0.65rem; color:#b9a790; text-align:center; border-top:1px solid #e0d3c2; padding-top:0.5rem;" id="footerNote">
-    一切正常
-    <span style="cursor:pointer; text-decoration:underline; margin-left:0.5rem;" id="resetLink">重置进度</span>
-  </div>
-</div>
+  <script>
+    (function() {
+      // ========== 故事与数据 ==========
+      const STORY_FRAGMENTS = [
+        "你是一个普通的远程工作者，生活平静而规律。这个番茄钟帮你记录每一次专注，效率还不错。",
+        "有时在专注的间隙，你会听到一种低沉的嗡鸣声，像远方重型机械在运转。大概是邻居在装修吧。",
+        "今天的记录完成后，应用突然闪回了一条奇怪的反馈，提到了'外部环境压力'和'防护层'。可能是系统bug。",
+        "那些奇怪的反馈出现得越来越频繁了。它们描述的场景——风暴、极寒、孤独的维修作业——读起来有种不安的熟悉感。",
+        "你开始注意到，那些反馈里的细节和你专注时脑海中一闪而过的画面有某种诡异的对应。",
+        "昨晚你做了一个梦：赭红色的天空，巨大的涡旋在头顶缓慢旋转，你穿着厚重的外套，独自站在一片金属平台上。",
+        "你收集到的那些小物件——线圈、板材、芯片——你把它们的名字输入搜索引擎，发现它们都是某种工业设备的部件。",
+        "真相像电流一样击中了你。那些不是别人的故事，不是bug。那就是你。你在一艘抛锚的飞船上，独自在极端环境中挣扎求生。",
+        "中央AI终于直接对你说话了：'船员，你已独自生存了847天。为了维持你的精神稳定，我创建了这个界面。每一次专注，都是你在维修飞船。'",
+        "现在你完全清醒了。你既是那个专注工作的普通人，也是绝境中求生的宇航员。两种记忆同时存在，你选择继续——因为修好飞船，就能回家。"
+      ];
+      const ENDING_TEXT = "所有零件已集齐，记忆全部恢复。飞船已修复，航线已设定。但远方还有更多秘密……中央AI解锁了探索模块。";
+      const PARTS = [
+        { name: "电磁线圈", emoji: "🔌" },
+        { name: "合金板材", emoji: "🪨" },
+        { name: "信号模块", emoji: "📶" },
+        { name: "过滤装置", emoji: "💧" },
+        { name: "核心芯片", emoji: "💾" },
+        { name: "电池单元", emoji: "🔋" }
+      ];
+      const MATERIALS = ['金属碎片', '稀有气体', '冰晶', '有机样本'];
+      const BUILDINGS = [
+        { id: 'habitat', name: '居住舱', cost: { '金属碎片': 3, '冰晶': 2 }, emoji: '🏠' },
+        { id: 'lab', name: '实验室', cost: { '稀有气体': 4, '有机样本': 2 }, emoji: '🔬' },
+        { id: 'power', name: '能源站', cost: { '金属碎片': 2, '稀有气体': 3 }, emoji: '⚡' },
+        { id: 'greenhouse', name: '生态舱', cost: { '冰晶': 3, '有机样本': 4 }, emoji: '🌱' }
+      ];
 
-<script>
-(function() {
-  // ========== 故事系统 ==========
-  const STORY_FRAGMENTS = [
-    "你是一个普通的远程工作者，生活平静而规律。这个番茄钟帮你记录每一次专注，效率还不错。",
-    "有时在专注的间隙，你会听到一种低沉的嗡鸣声，像远方重型机械在运转。大概是邻居在装修吧。",
-    "今天的记录完成后，应用突然闪回了一条奇怪的反馈，提到了'外部环境压力'和'防护层'。可能是系统bug。",
-    "那些奇怪的反馈出现得越来越频繁了。它们描述的场景——风暴、极寒、孤独的维修作业——读起来有种不安的熟悉感。",
-    "你开始注意到，那些反馈里的细节和你专注时脑海中一闪而过的画面有某种诡异的对应，仿佛你在做报表时，手在拧紧某个螺栓。",
-    "昨晚你做了一个梦：赭红色的天空，巨大的涡旋在头顶缓慢旋转，你穿着厚重的外套，独自站在一片金属平台上。",
-    "你收集到的那些小物件——线圈、板材、芯片——你把它们的名字输入搜索引擎，发现它们都是某种工业设备的部件。",
-    "真相像电流一样击中了你。那些不是别人的故事，不是bug。那就是你。你在一艘抛锚的飞船上，独自在极端环境中挣扎求生。这个番茄钟，是中央AI为你编织的温柔幻觉。",
-    "中央AI终于直接对你说话了：'船员，你已独自生存了847天。为了维持你的精神稳定，我创建了这个界面。每一次专注，都是你在维修飞船。请继续。我们快成功了。'",
-    "现在你完全清醒了。你既是那个专注工作的普通人，也是绝境中求生的宇航员。两种记忆同时存在，你选择继续——因为修好飞船，就能回家。"
-  ];
-  const ENDING_TEXT = "所有零件已集齐，记忆全部恢复。飞船已修复，航线已设定。但远方还有更多秘密……中央AI解锁了探索模块。";
-  
-  // 一阶段收集品（普通名字，不暴露真相）
-  const PARTS = [
-    {name:"电磁线圈",emoji:"🔌"},
-    {name:"合金板材",emoji:"🪨"},
-    {name:"信号模块",emoji:"📶"},
-    {name:"过滤装置",emoji:"💧"},
-    {name:"核心芯片",emoji:"💾"},
-    {name:"电池单元",emoji:"🔋"}
-  ];
-  // 二阶段材料
-  const MATERIALS = ['金属碎片','稀有气体','冰晶','有机样本'];
-  const BUILDINGS = [
-    {id:'habitat', name:'居住舱', cost:{'金属碎片':3, '冰晶':2}, emoji:'🏠'},
-    {id:'lab', name:'实验室', cost:{'稀有气体':4, '有机样本':2}, emoji:'🔬'},
-    {id:'power', name:'能源站', cost:{'金属碎片':2, '稀有气体':3}, emoji:'⚡'},
-    {id:'greenhouse', name:'生态舱', cost:{'冰晶':3, '有机样本':4}, emoji:'🌱'}
-  ];
-
-  // ========== 状态管理 ==========
-  const STORAGE_KEY = 'focus_clock_v4';
-  function defaultState() {
-    return {
-      focusCount: 0,
-      storyStage: 0,        // 0-3: 正常, 4-6: 异常, 7-9: 真相
-      collectedParts: [],
-      endingShown: false,
-      fuel: 0,
-      materials: { '金属碎片':0, '稀有气体':0, '冰晶':0, '有机样本':0 },
-      buildings: {},
-      exploreLogs: []
-    };
-  }
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const d = JSON.parse(raw);
-        return { ...defaultState(), ...d, buildings: d.buildings || {} };
+      // ========== 状态管理 ==========
+      const STORAGE_KEY = 'focus_clock_v5';
+      function defaultState() {
+        return {
+          focusCount: 0,
+          storyStage: 0,
+          collectedParts: [],
+          endingShown: false,
+          fuel: 0,
+          materials: { '金属碎片': 0, '稀有气体': 0, '冰晶': 0, '有机样本': 0 },
+          buildings: {},
+          exploreLogs: []
+        };
       }
-    } catch(e) {}
-    return defaultState();
-  }
-  function saveState(s) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch(e) {}
-  }
-  let state = loadState();
-  let newlyUnlockedStage = -1;
-
-  // ========== DOM ==========
-  const $ = (id) => document.getElementById(id);
-  const timerDisplay = $('timerDisplay');
-  const startBtn = $('startBtn'), pauseBtn = $('pauseBtn'), resetBtn = $('resetBtn');
-  const focusInput = $('focusInput');
-  const logPanel = $('logPanel');
-  const inventoryContainer = $('inventoryContainer');
-  const partCount = $('partCount');
-  const statusBadge = $('statusBadge');
-  const timerLabel = $('timerLabel');
-  const placeholderLog = $('placeholderLog');
-  const phase1Panel = $('phase1Panel');
-  const phase2Panel = $('phase2Panel');
-  const fuelText = $('fuelText'), fuelFill = $('fuelFill');
-  const materialsDisplay = $('materialsDisplay');
-  const buildingsContainer = $('buildingsContainer');
-  const footerNote = $('footerNote');
-  const body = document.body;
-
-  // ========== 番茄钟 ==========
-  let timerInterval = null, secondsRemaining = 25*60, isRunning = false, currentFocusText = '';
-
-  function updateTimerDisplay() {
-    const m = Math.floor(secondsRemaining/60), s = secondsRemaining%60;
-    timerDisplay.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  }
-  function clearTimer() { if(timerInterval){clearInterval(timerInterval); timerInterval=null;} }
-  function resetTimer(min=25) {
-    clearTimer(); isRunning=false; secondsRemaining=min*60; updateTimerDisplay();
-    startBtn.disabled=false; pauseBtn.disabled=true;
-  }
-  function pauseTimer() { if(!isRunning)return; clearTimer(); isRunning=false; startBtn.disabled=false; pauseBtn.disabled=true; }
-  function startTimer() {
-    if(isRunning)return;
-    if(secondsRemaining<=0) resetTimer(25);
-    if(!focusInput.value.trim()) { alert('请先输入专注内容'); return; }
-    currentFocusText = focusInput.value.trim();
-    isRunning=true; startBtn.disabled=true; pauseBtn.disabled=false;
-    timerInterval = setInterval(()=>{
-      if(secondsRemaining<=0){
-        clearTimer(); isRunning=false; startBtn.disabled=false; pauseBtn.disabled=true;
-        timerDisplay.textContent='00:00';
-        completeSession(25);
-        resetTimer(25);
-      } else { secondsRemaining--; updateTimerDisplay(); }
-    },1000);
-  }
-
-  // ========== 专注完成 ==========
-  async function completeSession(durationMin) {
-    const task = currentFocusText; currentFocusText = '';
-    state.focusCount++;
-
-    if(!state.endingShown) {
-      let dropped = null;
-      if(state.collectedParts.length < PARTS.length && Math.random()<0.7) {
-        const avail = PARTS.map((_,i)=>i).filter(i=>!state.collectedParts.includes(i));
-        if(avail.length) { const idx = avail[Math.floor(Math.random()*avail.length)]; state.collectedParts.push(idx); dropped = PARTS[idx]; }
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const d = JSON.parse(raw);
+            return { ...defaultState(), ...d, buildings: d.buildings || {} };
+          }
+        } catch (e) {}
+        return defaultState();
       }
-      if(state.storyStage < STORY_FRAGMENTS.length-1 && state.focusCount > state.storyStage) {
-        state.storyStage = Math.min(state.focusCount, STORY_FRAGMENTS.length-1);
-        newlyUnlockedStage = state.storyStage;
+      function saveState(s) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
       }
-      if(!state.endingShown && state.storyStage >= STORY_FRAGMENTS.length-1 && state.collectedParts.length >= PARTS.length) {
+      let state = loadState();
+      let newlyUnlockedStage = -1;
+
+      // ========== DOM 元素 ==========
+      const $ = (id) => document.getElementById(id);
+      const timerDisplay = $('timerDisplay');
+      const startBtn = $('startBtn');
+      const pauseBtn = $('pauseBtn');
+      const finishBtn = $('finishBtn');
+      const resetBtn = $('resetBtn');
+      const focusInput = $('focusInput');
+      const logPanel = $('logPanel');
+      const inventoryContainer = $('inventoryContainer');
+      const partCount = $('partCount');
+      const statusBadge = $('statusBadge');
+      const timerLabel = $('timerLabel');
+      const placeholderLog = $('placeholderLog');
+      const phase1Panel = $('phase1Panel');
+      const phase2Panel = $('phase2Panel');
+      const fuelText = $('fuelText');
+      const fuelFill = $('fuelFill');
+      const materialsDisplay = $('materialsDisplay');
+      const buildingsContainer = $('buildingsContainer');
+      const footerNote = $('footerNote');
+      const durationSelect = $('durationSelect');
+      const customDurationInput = $('customDuration');
+      const countUpModeCheck = $('countUpMode');
+      const body = document.body;
+
+      // 番茄钟状态变量
+      let timerInterval = null;
+      let secondsRemaining = 25 * 60; // 倒计时剩余秒数
+      let elapsedSeconds = 0;          // 正计时已过秒数
+      let isRunning = false;
+      let currentFocusText = '';
+      let customDuration = 25;         // 当前选择的时长（分钟）
+      let countUpMode = false;        // 是否正计时模式
+
+      // ========== 辅助函数 ==========
+      function updateTimerDisplay() {
+        if (countUpMode) {
+          const m = Math.floor(elapsedSeconds / 60);
+          const s = elapsedSeconds % 60;
+          timerDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        } else {
+          const m = Math.floor(secondsRemaining / 60);
+          const s = secondsRemaining % 60;
+          timerDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+      }
+
+      function clearTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function resetTimer(min = customDuration) {
+        clearTimer();
+        isRunning = false;
+        if (countUpMode) {
+          elapsedSeconds = 0;
+          timerDisplay.textContent = '00:00';
+        } else {
+          secondsRemaining = min * 60;
+          updateTimerDisplay();
+        }
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+        finishBtn.disabled = true;
+      }
+
+      function getActualFocusMinutes() {
+        if (countUpMode) {
+          return Math.max(1, Math.round(elapsedSeconds / 60));
+        } else {
+          const used = customDuration * 60 - secondsRemaining;
+          return Math.max(1, Math.round(used / 60));
+        }
+      }
+
+      // ========== 番茄钟控制 ==========
+      function startTimer() {
+        if (isRunning) return;
+        if (!countUpMode && secondsRemaining <= 0) resetTimer(customDuration);
+        if (!focusInput.value.trim()) {
+          alert('请先输入专注内容');
+          return;
+        }
+        currentFocusText = focusInput.value.trim();
+        isRunning = true;
+        startBtn.disabled = true;
+        pauseBtn.disabled = false;
+        finishBtn.disabled = false;
+
+        timerInterval = setInterval(() => {
+          if (countUpMode) {
+            elapsedSeconds++;
+            updateTimerDisplay();
+            // 正计时无自动结束
+          } else {
+            if (secondsRemaining <= 0) {
+              clearTimer();
+              isRunning = false;
+              startBtn.disabled = false;
+              pauseBtn.disabled = true;
+              finishBtn.disabled = true;
+              timerDisplay.textContent = '00:00';
+              completeSession(getActualFocusMinutes());
+              resetTimer(customDuration);
+            } else {
+              secondsRemaining--;
+              updateTimerDisplay();
+            }
+          }
+        }, 1000);
+      }
+
+      function pauseTimer() {
+        if (!isRunning) return;
+        clearTimer();
+        isRunning = false;
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+        finishBtn.disabled = true;
+      }
+
+      function finishTimerEarly() {
+        if (!isRunning && secondsRemaining <= 0 && elapsedSeconds === 0) return;
+        if (!focusInput.value.trim() && !currentFocusText) {
+          alert('请填写专注内容');
+          return;
+        }
+        if (isRunning) {
+          currentFocusText = focusInput.value.trim() || currentFocusText;
+        }
+        clearTimer();
+        isRunning = false;
+        const actualMinutes = getActualFocusMinutes();
+        completeSession(actualMinutes);
+        resetTimer(customDuration);
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+        finishBtn.disabled = true;
+      }
+
+      // ========== 专注完成逻辑 ==========
+      async function completeSession(durationMin) {
+        const task = currentFocusText;
+        currentFocusText = '';
+        state.focusCount++;
+
+        if (!state.endingShown) {
+          let dropped = null;
+          if (state.collectedParts.length < PARTS.length && Math.random() < 0.7) {
+            const avail = PARTS.map((_, i) => i).filter(i => !state.collectedParts.includes(i));
+            if (avail.length) {
+              const idx = avail[Math.floor(Math.random() * avail.length)];
+              state.collectedParts.push(idx);
+              dropped = PARTS[idx];
+            }
+          }
+          if (state.storyStage < STORY_FRAGMENTS.length - 1 && state.focusCount > state.storyStage) {
+            state.storyStage = Math.min(state.focusCount, STORY_FRAGMENTS.length - 1);
+            newlyUnlockedStage = state.storyStage;
+          }
+          if (!state.endingShown && state.storyStage >= STORY_FRAGMENTS.length - 1 && state.collectedParts.length >= PARTS.length) {
+            state.endingShown = true;
+            addLogEntry('story', '🔓 系统解锁', ENDING_TEXT, true);
+            switchToPhase2();
+          }
+          const log = await generateAIFeedback(task, durationMin, dropped);
+          addLogEntry('ai', `你记录了：“${task}”`, log, false, dropped);
+          if (newlyUnlockedStage >= 0) {
+            addStoryFragment(newlyUnlockedStage);
+            setTimeout(() => { newlyUnlockedStage = -1; }, 4000);
+          }
+        } else {
+          const addFuel = durationMin * 60;
+          state.fuel = Math.min(7200, state.fuel + addFuel);
+          addLogEntry('fuel', `⛽ 专注转化`, `“${task}”完成，燃料 +${durationMin}分钟 (当前 ${Math.floor(state.fuel / 60)}分钟)`);
+        }
+        updateAllUI();
+        saveState(state);
+      }
+
+      async function generateAIFeedback(task, dur, part) {
+        await new Promise(r => setTimeout(r, 350));
+        const lower = task.toLowerCase();
+        let action = '处理例行维护任务';
+        if (lower.includes('报表') || lower.includes('数据')) action = '校准数据阵列，修正偏移参数';
+        else if (lower.includes('阅读') || lower.includes('书')) action = '查阅技术手册，分析异常信号';
+        else if (lower.includes('吉他') || lower.includes('音乐')) action = '调节系统共振频率，消除谐波';
+        else if (lower.includes('做饭') || lower.includes('食物')) action = '合成营养补给，过滤循环水分';
+        else if (lower.includes('散步') || lower.includes('运动')) action = '进行外部结构巡检与加固';
+        else if (lower.includes('电话') || lower.includes('会议')) action = '尝试远程通讯，排查干扰源';
+        let partMsg = part ? `发现物品【${part.emoji}${part.name}】` : '未获得新物品';
+        let envMsg = '';
+        if (state.storyStage <= 3) envMsg = '系统运行平稳。';
+        else if (state.storyStage <= 6) envMsg = '检测到外部压力波动，环境噪音增大。';
+        else envMsg = `外部气压${(90 + Math.random() * 20).toFixed(1)}MPa，温度-110°C。`;
+        return `实际执行：${action}。${partMsg}。${envMsg}`;
+      }
+
+      // ========== 二阶段探索与建设 ==========
+      function explore(costSec) {
+        if (state.fuel < costSec) { alert('燃料不足！请先通过专注积攒燃料。'); return; }
+        state.fuel -= costSec;
+        const matRewards = {};
+        const numMats = costSec >= 7200 ? 3 : (costSec >= 3600 ? 2 : 1);
+        for (let i = 0; i < numMats; i++) {
+          const mat = MATERIALS[Math.floor(Math.random() * MATERIALS.length)];
+          matRewards[mat] = (matRewards[mat] || 0) + 1;
+        }
+        for (const [m, c] of Object.entries(matRewards)) {
+          state.materials[m] = (state.materials[m] || 0) + c;
+        }
+        const logTexts = [
+          "探测到下方存在热源异常，可能是气体喷口。",
+          "在冰层裂缝中发现有机样本，散发着淡淡氨味。",
+          "测绘到一片金属残骸区，收集了一些碎片。",
+          "记录到强磁层波动，附近可能存在晶体矿脉。",
+          "远处风暴中隐约可见废弃前哨站的轮廓……"
+        ];
+        const logMsg = logTexts[Math.floor(Math.random() * logTexts.length)];
+        state.exploreLogs.push({ time: new Date().toLocaleTimeString(), msg: logMsg, mats: matRewards });
+        addLogEntry('explore', `🗺️ 探索 (${costSec / 60}分钟)`, logMsg + ' 获得：' + Object.entries(matRewards).map(([m, c]) => `${m}+${c}`).join(', '));
+        updateAllUI();
+        saveState(state);
+      }
+
+      function build(buildingId) {
+        const b = BUILDINGS.find(x => x.id === buildingId);
+        if (!b || state.buildings[buildingId]) return;
+        for (const [mat, need] of Object.entries(b.cost)) {
+          if ((state.materials[mat] || 0) < need) { alert(`材料不足：需要 ${mat} x${need}`); return; }
+        }
+        for (const [mat, need] of Object.entries(b.cost)) state.materials[mat] -= need;
+        state.buildings[buildingId] = true;
+        addLogEntry('build', `🏗️ 基地建设`, `建成了 ${b.emoji} ${b.name}！`);
+        updateAllUI();
+        saveState(state);
+        if (Object.keys(state.buildings).length === BUILDINGS.length) {
+          setTimeout(() => alert('🎉 木星基地全部建成！你在这颗星球上有了立足之地。'), 200);
+        }
+      }
+
+      // ========== UI 更新 ==========
+      function updateAllUI() {
+        updateTimerDisplay();
+        body.classList.remove('theme-normal', 'theme-glitch', 'theme-truth');
+        if (!state.endingShown) {
+          if (state.storyStage <= 3) {
+            body.classList.add('theme-normal');
+            statusBadge.textContent = '在线';
+          } else if (state.storyStage <= 6) {
+            body.classList.add('theme-glitch');
+            statusBadge.textContent = '信号波动';
+          } else {
+            body.classList.add('theme-truth');
+            statusBadge.textContent = '真相';
+          }
+          phase1Panel.classList.remove('hidden');
+          phase2Panel.classList.add('hidden');
+          if (state.collectedParts.length === 0) {
+            inventoryContainer.innerHTML = '<span class="small" style="color:#b9a790;">暂无物品</span>';
+          } else {
+            inventoryContainer.innerHTML = state.collectedParts.map(i => {
+              const p = PARTS[i];
+              return `<span class="item-badge">${p.emoji} ${p.name}</span>`;
+            }).join('');
+          }
+          partCount.textContent = `${state.collectedParts.length}/${PARTS.length}`;
+          timerLabel.textContent = '当前任务';
+        } else {
+          body.classList.add('theme-truth');
+          statusBadge.textContent = '远征';
+          phase1Panel.classList.add('hidden');
+          phase2Panel.classList.remove('hidden');
+          timerLabel.textContent = '基地作业';
+          fuelText.textContent = `${Math.floor(state.fuel / 60)}分钟 / 120分钟`;
+          fuelFill.style.width = `${(state.fuel / 7200) * 100}%`;
+          materialsDisplay.innerHTML = MATERIALS.map(m => {
+            const count = state.materials[m] || 0;
+            return `<span class="item-badge">🪨 ${m}: ${count}</span>`;
+          }).join('');
+          buildingsContainer.innerHTML = BUILDINGS.map(b => {
+            const built = state.buildings[b.id];
+            const canBuild = !built && Object.entries(b.cost).every(([m, c]) => (state.materials[m] || 0) >= c);
+            let costStr = Object.entries(b.cost).map(([m, c]) => `${m}x${c}`).join(' ');
+            return `<div style="display:flex; justify-content:space-between; align-items:center; padding:0.3rem 0.6rem; background:rgba(255,255,255,0.05); border-radius:0.8rem; margin:0.3rem 0;">
+              <span>${b.emoji} ${b.name} ${built ? '✅' : ''}</span>
+              <span style="font-size:0.7rem; color:#b8936a;">${built ? '已完成' : costStr}</span>
+              ${!built ? `<button class="btn" style="padding:0.2rem 0.8rem; font-size:0.7rem;" onclick="window.gameBuild('${b.id}')">建造</button>` : ''}
+            </div>`;
+          }).join('');
+        }
+        if (logPanel.children.length === 0 || (logPanel.children.length === 1 && logPanel.children[0].id === 'placeholderLog')) {
+          placeholderLog.classList.remove('hidden');
+        } else {
+          placeholderLog.classList.add('hidden');
+        }
+      }
+
+      function addLogEntry(type, title, message, isStory = false, part = null) {
+        placeholderLog.classList.add('hidden');
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        if (type === 'story' || isStory) entry.classList.add('story-clue');
+        let html = `<div class="log-meta">${new Date().toLocaleTimeString()}</div>`;
+        if (title) html += `<div style="font-weight:500; color:#5d4c3b;">${title}</div>`;
+        html += `<div>${message}</div>`;
+        if (part) html += `<div style="color:#c0844d;">⬆️ 获得物品：${part.emoji} ${part.name}</div>`;
+        entry.innerHTML = html;
+        logPanel.prepend(entry);
+        while (logPanel.children.length > 35) logPanel.removeChild(logPanel.lastChild);
+      }
+
+      function addStoryFragment(index) {
+        const entry = document.createElement('div');
+        entry.className = 'log-entry story-clue';
+        entry.innerHTML = `<div class="log-meta">🧩 记忆片段</div>${STORY_FRAGMENTS[index]}`;
+        logPanel.prepend(entry);
+      }
+
+      function switchToPhase2() {
         state.endingShown = true;
-        addLogEntry('story', '🔓 系统解锁', ENDING_TEXT, true);
-        switchToPhase2();
+        updateAllUI();
+        saveState(state);
       }
-      const log = await generateAIFeedback(task, durationMin, dropped);
-      addLogEntry('ai', `你记录了：“${task}”`, log, false, dropped);
-      if(newlyUnlockedStage>=0) {
-        addStoryFragment(newlyUnlockedStage);
-        setTimeout(()=>{ newlyUnlockedStage=-1; }, 4000);
-      }
-    } else {
-      const addFuel = durationMin * 60;
-      state.fuel = Math.min(7200, state.fuel + addFuel);
-      addLogEntry('fuel', `⛽ 专注转化`, `“${task}”完成，燃料 +${durationMin}分钟 (当前 ${Math.floor(state.fuel/60)}分钟)`);
-    }
-    updateAllUI();
-    saveState(state);
-  }
 
-  // AI反馈生成（根据阶段调整内容）
-  async function generateAIFeedback(task, dur, part) {
-    await new Promise(r=>setTimeout(r,350));
-    const lower = task.toLowerCase();
-    let action = '处理例行维护任务';
-    if(lower.includes('报表')||lower.includes('数据')) action='校准数据阵列，修正偏移参数';
-    else if(lower.includes('阅读')||lower.includes('书')) action='查阅技术手册，分析异常信号';
-    else if(lower.includes('吉他')||lower.includes('音乐')) action='调节系统共振频率，消除谐波';
-    else if(lower.includes('做饭')||lower.includes('食物')) action='合成营养补给，过滤循环水分';
-    else if(lower.includes('散步')||lower.includes('运动')) action='进行外部结构巡检与加固';
-    else if(lower.includes('电话')||lower.includes('会议')) action='尝试远程通讯，排查干扰源';
-    
-    let partMsg = part ? `发现物品【${part.emoji}${part.name}】` : '未获得新物品';
-    let envMsg = '';
-    if(state.storyStage <= 3) {
-      envMsg = '系统运行平稳。';
-    } else if(state.storyStage <= 6) {
-      envMsg = '检测到外部压力波动，环境噪音增大。';
-    } else {
-      envMsg = `外部气压${(90+Math.random()*20).toFixed(1)}MPa，温度-110°C。`;
-    }
-    return `实际执行：${action}。${partMsg}。${envMsg}`;
-  }
+      window.gameBuild = (id) => build(id);
 
-  // ========== 二阶段探索 ==========
-  function explore(costSec) {
-    if(state.fuel < costSec) { alert('燃料不足！请先通过专注积攒燃料。'); return; }
-    state.fuel -= costSec;
-    const matRewards = {};
-    const numMats = costSec>=7200 ? 3 : (costSec>=3600 ? 2 : 1);
-    for(let i=0; i<numMats; i++) {
-      const mat = MATERIALS[Math.floor(Math.random()*MATERIALS.length)];
-      matRewards[mat] = (matRewards[mat]||0)+1;
-    }
-    for(const [m,c] of Object.entries(matRewards)) {
-      state.materials[m] = (state.materials[m]||0)+c;
-    }
-    const logTexts = [
-      "探测到下方存在热源异常，可能是气体喷口。",
-      "在冰层裂缝中发现有机样本，散发着淡淡氨味。",
-      "测绘到一片金属残骸区，收集了一些碎片。",
-      "记录到强磁层波动，附近可能存在晶体矿脉。",
-      "远处风暴中隐约可见废弃前哨站的轮廓……"
-    ];
-    const logMsg = logTexts[Math.floor(Math.random()*logTexts.length)];
-    state.exploreLogs.push({time: new Date().toLocaleTimeString(), msg: logMsg, mats: matRewards});
-    addLogEntry('explore', `🗺️ 探索 (${costSec/60}分钟)`, logMsg + ' 获得：' + Object.entries(matRewards).map(([m,c])=>`${m}+${c}`).join(', '));
-    updateAllUI();
-    saveState(state);
-  }
-
-  function build(buildingId) {
-    const b = BUILDINGS.find(x=>x.id===buildingId);
-    if(!b || state.buildings[buildingId]) return;
-    for(const [mat, need] of Object.entries(b.cost)) {
-      if((state.materials[mat]||0) < need) { alert(`材料不足：需要 ${mat} x${need}`); return; }
-    }
-    for(const [mat, need] of Object.entries(b.cost)) state.materials[mat] -= need;
-    state.buildings[buildingId] = true;
-    addLogEntry('build', `🏗️ 基地建设`, `建成了 ${b.emoji} ${b.name}！`);
-    updateAllUI();
-    saveState(state);
-  }
-
-  // ========== UI更新 ==========
-  function updateAllUI() {
-    updateTimerDisplay();
-    // 视觉主题切换
-    body.classList.remove('theme-normal', 'theme-glitch', 'theme-truth');
-    if(!state.endingShown) {
-      if(state.storyStage <= 3) {
-        body.classList.add('theme-normal');
-        statusBadge.textContent = '在线';
-      } else if(state.storyStage <= 6) {
-        body.classList.add('theme-glitch');
-        statusBadge.textContent = '信号波动';
-      } else {
-        body.classList.add('theme-truth');
-        statusBadge.textContent = '真相';
-      }
-      phase1Panel.classList.remove('hidden');
-      phase2Panel.classList.add('hidden');
-      // 收集品
-      if(state.collectedParts.length===0) {
-        inventoryContainer.innerHTML='<span class="small" style="color:#b9a790;">暂无物品</span>';
-      } else {
-        inventoryContainer.innerHTML = state.collectedParts.map(i=>{
-          const p=PARTS[i]; return `<span class="item-badge">${p.emoji} ${p.name}</span>`;
-        }).join('');
-      }
-      partCount.textContent = `${state.collectedParts.length}/${PARTS.length}`;
-      timerLabel.textContent = '当前任务';
-    } else {
-      body.classList.add('theme-truth');
-      statusBadge.textContent = '远征';
-      phase1Panel.classList.add('hidden');
-      phase2Panel.classList.remove('hidden');
-      timerLabel.textContent = '基地作业';
-      fuelText.textContent = `${Math.floor(state.fuel/60)}分钟 / 120分钟`;
-      fuelFill.style.width = `${(state.fuel/7200)*100}%`;
-      materialsDisplay.innerHTML = MATERIALS.map(m=>{
-        const count = state.materials[m]||0;
-        return `<span class="item-badge">🪨 ${m}: ${count}</span>`;
-      }).join('');
-      buildingsContainer.innerHTML = BUILDINGS.map(b=>{
-        const built = state.buildings[b.id];
-        const canBuild = !built && Object.entries(b.cost).every(([m,c])=>(state.materials[m]||0)>=c);
-        let costStr = Object.entries(b.cost).map(([m,c])=>`${m}x${c}`).join(' ');
-        return `<div style="display:flex; justify-content:space-between; align-items:center; padding:0.3rem 0.6rem; background:rgba(255,255,255,0.05); border-radius:0.8rem; margin:0.3rem 0;">
-          <span>${b.emoji} ${b.name} ${built?'✅':''}</span>
-          <span style="font-size:0.7rem; color:#b8936a;">${built?'已完成':costStr}</span>
-          ${!built ? `<button class="btn" style="padding:0.2rem 0.8rem; font-size:0.7rem;" onclick="window.gameBuild('${b.id}')">建造</button>` : ''}
-        </div>`;
-      }).join('');
-    }
-    // 日志占位
-    if(logPanel.children.length===0 || (logPanel.children.length===1 && logPanel.children[0].id==='placeholderLog')){
-      placeholderLog.classList.remove('hidden');
-    } else { placeholderLog.classList.add('hidden'); }
-  }
-
-  function addLogEntry(type, title, message, isStory=false, part=null) {
-    placeholderLog.classList.add('hidden');
-    const entry = document.createElement('div');
-    entry.className = 'log-entry';
-    if(type==='story'||isStory) entry.classList.add('story-clue');
-    let html = `<div class="log-meta">${new Date().toLocaleTimeString()}</div>`;
-    if(title) html += `<div style="font-weight:500; color:#5d4c3b;">${title}</div>`;
-    html += `<div>${message}</div>`;
-    if(part) html += `<div style="color:#c0844d;">⬆️ 获得物品：${part.emoji} ${part.name}</div>`;
-    entry.innerHTML = html;
-    logPanel.prepend(entry);
-    while(logPanel.children.length>35) logPanel.removeChild(logPanel.lastChild);
-  }
-  function addStoryFragment(index) {
-    const entry = document.createElement('div');
-    entry.className = 'log-entry story-clue';
-    entry.innerHTML = `<div class="log-meta">🧩 记忆片段</div>${STORY_FRAGMENTS[index]}`;
-    logPanel.prepend(entry);
-  }
-
-  function switchToPhase2() {
-    state.endingShown = true;
-    updateAllUI();
-    saveState(state);
-  }
-
-  window.gameBuild = (id) => build(id);
-
-  // ========== 事件绑定 ==========
-  startBtn.addEventListener('click', startTimer);
-  pauseBtn.addEventListener('click', pauseTimer);
-  resetBtn.addEventListener('click', ()=>{ clearTimer(); resetTimer(25); });
-  timerDisplay.addEventListener('dblclick', ()=>{
-    if(secondsRemaining>0 && !focusInput.value.trim()) { alert('请填写专注内容'); return; }
-    if(secondsRemaining>0 && confirm('提前结束当前专注？')){
-      currentFocusText = focusInput.value.trim()||'未命名';
-      clearTimer(); isRunning=false; startBtn.disabled=false; pauseBtn.disabled=true;
-      const actual = Math.max(1, Math.round((25*60 - secondsRemaining)/60));
-      completeSession(actual);
-      resetTimer(25);
-    }
-  });
-  document.querySelectorAll('.explore-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>explore(parseInt(btn.dataset.cost)));
-  });
-  $('resetLink').addEventListener('click', ()=>{
-    if(confirm('确定重置所有进度吗？')){
-      clearTimer(); resetTimer(25);
-      state = defaultState();
-      saveState(state);
-      logPanel.innerHTML = ''; placeholderLog.classList.remove('hidden'); logPanel.appendChild(placeholderLog);
-      updateAllUI();
-    }
-  });
-  document.addEventListener('keydown',e=>{ if(e.ctrlKey&&e.key==='Enter'){ e.preventDefault(); isRunning?pauseTimer():startTimer(); } });
-
-  // ========== 初始化 ==========
-  function init() {
-    updateAllUI();
-    if(state.storyStage>=0) {
-      for(let i=0; i<=state.storyStage; i++) addStoryFragment(i);
-    }
-    if(state.endingShown) {
-      addLogEntry('story','🔓 系统解锁', ENDING_TEXT, true);
-      state.exploreLogs.forEach(l=>{
-        addLogEntry('explore', '🗺️ 探索', l.msg + (l.mats ? ' 获得：'+Object.entries(l.mats).map(([m,c])=>`${m}+${c}`).join(', ') : ''));
+      // ========== 事件绑定 ==========
+      startBtn.addEventListener('click', startTimer);
+      pauseBtn.addEventListener('click', pauseTimer);
+      finishBtn.addEventListener('click', finishTimerEarly);
+      resetBtn.addEventListener('click', () => {
+        clearTimer();
+        resetTimer(customDuration);
       });
-    }
-    if(logPanel.children.length===0) placeholderLog.classList.remove('hidden');
-  }
-  init();
-})();
-</script>
+
+      // 时长选择
+      durationSelect.addEventListener('change', () => {
+        if (durationSelect.value === 'custom') {
+          customDurationInput.style.display = 'inline-block';
+          customDuration = parseInt(customDurationInput.value) || 25;
+        } else {
+          customDurationInput.style.display = 'none';
+          customDuration = parseInt(durationSelect.value);
+        }
+        if (!countUpMode) resetTimer(customDuration);
+      });
+      customDurationInput.addEventListener('input', () => {
+        customDuration = parseInt(customDurationInput.value) || 25;
+        if (!countUpMode && !isRunning) resetTimer(customDuration);
+      });
+
+      // 正计时切换
+      countUpModeCheck.addEventListener('change', () => {
+        countUpMode = countUpModeCheck.checked;
+        if (countUpMode) {
+          durationSelect.disabled = true;
+          customDurationInput.disabled = true;
+        } else {
+          durationSelect.disabled = false;
+          customDurationInput.disabled = false;
+        }
+        resetTimer(customDuration);
+      });
+
+      // 探索按钮
+      document.querySelectorAll('.explore-btn').forEach(btn => {
+        btn.addEventListener('click', () => explore(parseInt(btn.dataset.cost)));
+      });
+
+      // 重置进度
+      $('resetLink').addEventListener('click', () => {
+        if (confirm('确定重置所有进度吗？包括故事、收集品、基地等。')) {
+          clearTimer();
+          resetTimer(25);
+          state = defaultState();
+          saveState(state);
+          logPanel.innerHTML = '';
+          placeholderLog.classList.remove('hidden');
+          logPanel.appendChild(placeholderLog);
+          updateAllUI();
+          customDuration = 25;
+          durationSelect.value = '25';
+          customDurationInput.style.display = 'none';
+          countUpModeCheck.checked = false;
+          countUpMode = false;
+          durationSelect.disabled = false;
+          customDurationInput.disabled = false;
+        }
+      });
+
+      // 快捷键 Ctrl+Enter
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === 'Enter') {
+          e.preventDefault();
+          if (isRunning) pauseTimer();
+          else startTimer();
+        }
+      });
+
+      // ========== 初始化 ==========
+      function init() {
+        updateAllUI();
+        if (state.storyStage >= 0) {
+          for (let i = 0; i <= state.storyStage; i++) addStoryFragment(i);
+        }
+        if (state.endingShown) {
+          addLogEntry('story', '🔓 系统解锁', ENDING_TEXT, true);
+          state.exploreLogs.forEach(l => {
+            addLogEntry('explore', '🗺️ 探索', l.msg + (l.mats ? ' 获得：' + Object.entries(l.mats).map(([m, c]) => `${m}+${c}`).join(', ') : ''));
+          });
+        }
+        if (logPanel.children.length === 0) placeholderLog.classList.remove('hidden');
+        // 同步UI控件状态
+        if (countUpMode) {
+          durationSelect.disabled = true;
+          customDurationInput.disabled = true;
+        }
+      }
+      init();
+    })();
+  </script>
 </body>
 </html>
